@@ -85,6 +85,7 @@ void Game::mouseButtonPressed(const sf::Event::MouseButtonPressed* event)
             std::cout << "Attempting to connect to server" << std::endl;
             client = std::make_unique<Client>();
             client->connect();
+            client->run();
         }
     }
 
