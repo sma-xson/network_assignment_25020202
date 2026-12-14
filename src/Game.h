@@ -3,6 +3,14 @@
 
 #include <SFML/Graphics.hpp>
 #include "Board.h"
+#include "Client.h"
+#include "Server.h"
+
+enum GameState
+{
+	MENU,
+	GAME
+};
 
 class Game
 {
@@ -21,6 +29,14 @@ class Game
  private:
 	sf::RenderWindow& window;
 
+	sf::Font font;
+
+	sf::Text client_select = sf::Text(font);
+	sf::Text server_select = sf::Text(font);
+
 	std::shared_ptr<Board> board;
+
+	std::unique_ptr<Client> client;
+	std::unique_ptr<Server> server;
 };
 
